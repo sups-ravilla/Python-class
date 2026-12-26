@@ -1,34 +1,31 @@
-books = ["matilda", "harry potter", "wonder", "the jungle book", "charlie"]
-copy_counts = [4, 0, 6, 3, 2]
+class Books:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
 
-library = {book: count for book, count in zip(books, copy_counts)}
-print("Full Library Stock:", library)
+    def borrow(self):
+        borrowed = str(input("Would you like to borrow a book? : "))
+        if borrowed == 'Yes' or borrowed == 'yes':
+            print("Good we have a wide range of books ranged from kindergarden to adult books")
+        else:
+            print("Then you must be here to return or browse")
 
-available_books = [book for book in books if library[book] > 0]
-print("Books Available:", available_books)
+    def return_book(self):
+        retrun_library_book = str(input("Are you here to return a book? : "))
+        if retrun_library_book == 'Yes' or retrun_library_book == 'yes':
+            print("What books are you planning to return")
+        else:
+            print("I see that you here to browse instead.")
 
-chosen_book = input("Which book do you want to borrow? ")
+book1 = Books("The Fellowship of the Ring", "J.R.R Tolkien")
+book2 = Books("The Hunger Games", "Suzanne Collins")
+book3 = Books("The Chamber of Secrets", "J.K Rowling")
 
-if chosen_book not in library or library[chosen_book] == 0:
-    print(chosen_book, "is not available! Stopping the checker.")
-    exit()
 
-late_fees = [5, 8, 4, 6, 7]
-extra_fee = int(input("Enter the extra library fee to add to every book: "))
+print(f"Book 1: {book1.title} by {book1.author}")
+print(f"Book 2: {book2.title} by {book2.author}")
+print(f"Book 3: {book3.title} by {book3.author}")
 
-updated_fees = list(map(lambda fee: fee + extra_fee, late_fees))
-print("Updated Late Fees:", updated_fees)
 
-book_index = books.index(chosen_book)
-chosen_fee = updated_fees[book_index]
-print("Late fee for", chosen_book, "after update:", chosen_fee)
-
-library[chosen_book] = library[chosen_book] - 1
-print(chosen_book, "borrowed! Remaining copies:", library[chosen_book])
-
-print("")
-print("===== LIBRARY BOOK AVAILABILITY CHECKER =====")
-print("Book Borrowed:", chosen_book)
-print("Late Fee:", chosen_fee)
-print("Updated Library Stock:", library)
-print("=============================================")
+book1.borrow()
+book1.return_book()
